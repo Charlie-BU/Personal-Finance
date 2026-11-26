@@ -13,9 +13,12 @@
     "report_root": "finance/monthly-report"
   },
   "timezone": "Asia/Shanghai",
-  "currency": "CNY"
+  "currency": "CNY",
+  "large_payment_threshold": "150.00"
 }
 ```
+
+可选的 `large_payment_threshold` 是报告币种的非负十进制金额。币种变更后重新核对该值；单次试算不自动更改默认设置。
 
 本地模式用 `storage.type: "local"` 和 `storage.report_root` 指向用户指定的绝对目录，省略仓库与分支。远程 `report_root` 是仓库相对路径，先拒绝绝对路径、路径穿越及空根目录。例子中的 `finance/monthly-report` 是可改的目录名。已有授权目的地应直接复用；目的地未知时只在用户私有工作区准备报告，首次发布前确定目的地。凭据仅留在宿主的授权连接中。
 
